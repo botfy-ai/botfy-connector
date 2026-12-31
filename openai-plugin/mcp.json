@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "botfy": {
+      "type": "streamable-http",
+      "url": "https://mcp.botfy.ai/mcp/app",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.botfy.ai/oauth/authorize",
+            "tokenUrl": "https://api.botfy.ai/oauth/token",
+            "registrationUrl": "https://api.botfy.ai/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

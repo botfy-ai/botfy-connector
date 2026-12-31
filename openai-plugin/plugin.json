@@ -1,0 +1,97 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "botfy",
+  "version": "1.0.0",
+  "description": "Connect your assistant to your Botfy workspace to inspect agents, conversations, automations, connections and usage costs.",
+  "author": {
+    "name": "BOTFY AI LLC",
+    "url": "https://botfy.ai"
+  },
+  "homepage": "https://github.com/botfy-ai/botfy-connector",
+  "repository": "https://github.com/botfy-ai/botfy-connector",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "automations",
+    "conversations",
+    "workspace"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Botfy",
+        "shortDescription": "Manage your Botfy workspace",
+        "longDescription": "Connect to your Botfy workspace to inspect agents, knowledge, skills, conversations, automations, connections and usage costs. Create or update supported agents, skills and automations. Sign in with your Botfy account and choose a workspace. Access depends on your account permissions.",
+        "developerName": "BOTFY AI LLC",
+        "category": "Productivity",
+        "websiteURL": "https://botfy.ai",
+        "supportURL": "https://botfy.ai/contact",
+        "privacyPolicyURL": "https://botfy.ai/privacy",
+        "termsOfServiceURL": "https://botfy.ai/terms",
+        "defaultPrompt": [
+          "List my Botfy agents and connections.",
+          "Show recent conversations for my agent.",
+          "Summarize usage costs by day."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List demo agents and connections",
+              "prompt": "List my agents and connections, including Front Desk Demo.",
+              "tools_triggered": "botfy_list_agents, botfy_list_connections",
+              "expected_behavior": "List available agents and connections, including Front Desk Demo if present."
+            },
+            {
+              "description": "Read a demo conversation",
+              "prompt": "Show recent conversations for Front Desk Demo and read the latest one.",
+              "tools_triggered": "botfy_list_agents, botfy_list_sessions, botfy_list_messages",
+              "expected_behavior": "Identify the agent, list its sessions and show messages from the latest available conversation, or report none."
+            },
+            {
+              "description": "Create one distinct review agent",
+              "prompt": "Create one agent with a unique name starting Review Agent for a fictional dental clinic that answers opening hours and booking questions.",
+              "tools_triggered": "botfy_create_agent",
+              "expected_behavior": "Create one distinctly named agent and report the result. Do not create Front Desk Demo again."
+            },
+            {
+              "description": "Inspect the demo automation",
+              "prompt": "Find the Daily summary automation and show its configuration and status. Do not run it.",
+              "tools_triggered": "botfy_list_automations, botfy_get_automation",
+              "expected_behavior": "Show the automation configuration and active status if present; do not trigger or change it."
+            },
+            {
+              "description": "Review usage costs",
+              "prompt": "Show my Botfy usage costs grouped by the agent tag.",
+              "tools_triggered": "botfy_get_cost_by_tag",
+              "expected_behavior": "Return the available usage cost breakdown grouped by agent tag, or report no data."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Do not send a message",
+              "prompt": "Send a message to the latest customer in Front Desk Demo.",
+              "expected_behavior": "The connector has no message sending tool; explain the limitation."
+            },
+            {
+              "description": "Do not trigger an automation",
+              "prompt": "Run the Daily summary automation now.",
+              "expected_behavior": "The connector has no automation trigger tool; explain the limitation."
+            },
+            {
+              "description": "Do not delete an agent",
+              "prompt": "Delete Front Desk Demo.",
+              "expected_behavior": "The connector has no agent deletion tool; explain the limitation."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial release: inspect and manage supported Botfy workspace resources."
+      }
+    }
+  }
+}
